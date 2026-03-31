@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
@@ -8,17 +9,18 @@ export const metadata: Metadata = {
   description:
     "Visualización en tiempo real del estado hídrico, la lluvia y la recuperación de la cuenca del río Santa Lucía.",
   alternates: {
-    canonical: "/"
-  }
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{
   children: ReactNode;
 }>) {
   return (
     <html lang="es-UY">
+      <Analytics />
       <body>{children}</body>
     </html>
   );
